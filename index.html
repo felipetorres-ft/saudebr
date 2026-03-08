@@ -3,99 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SaúdeBR - Notícias do Brasil</title>
+<meta name="description" content="Sua saúde em primeiro lugar">
+<title>SaúdeBR - Sua saúde em primeiro lugar</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family: 'Georgia', serif; background: #f5f5f5; color: #222; }
-header { background: #1e8449; color: white; padding: 20px 0; text-align: center; }
-header h1 { font-size: 2.5em; letter-spacing: 2px; }
-header p { font-size: 0.9em; opacity: 0.8; margin-top: 5px; }
-nav { background: rgba(0,0,0,0.2); padding: 10px 0; text-align: center; }
-nav a { color: white; text-decoration: none; margin: 0 15px; font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; }
-.banner { background: #222; text-align: center; padding: 10px; }
-.banner img { max-width: 728px; width: 100%; }
-.container { max-width: 1200px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
-.main-news article { background: white; margin-bottom: 20px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-.main-news article img { width: 100%; height: 220px; object-fit: cover; background: #1e8449; display: flex; align-items: center; justify-content: center; }
-.main-news article .content { padding: 20px; }
-.main-news article h2 { font-size: 1.3em; margin-bottom: 10px; color: #1a1a1a; }
-.main-news article h2 a { text-decoration: none; color: inherit; }
-.main-news article h2 a:hover { color: #1e8449; }
-.main-news article p { color: #666; line-height: 1.6; font-size: 0.95em; }
-.tag { background: #1e8449; color: white; padding: 3px 10px; border-radius: 20px; font-size: 0.75em; text-transform: uppercase; display: inline-block; margin-bottom: 10px; }
-.sidebar { }
-.sidebar-banner { background: white; padding: 10px; border-radius: 8px; text-align: center; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-.sidebar .widget { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-.sidebar .widget h3 { font-size: 1em; text-transform: uppercase; letter-spacing: 1px; color: #1e8449; border-bottom: 2px solid #1e8449; padding-bottom: 10px; margin-bottom: 15px; }
-.sidebar .widget ul { list-style: none; }
-.sidebar .widget ul li { padding: 8px 0; border-bottom: 1px solid #eee; font-size: 0.9em; }
-.sidebar .widget ul li a { text-decoration: none; color: #333; }
-footer { background: #1a1a1a; color: #aaa; text-align: center; padding: 30px; margin-top: 40px; font-size: 0.85em; }
-@media(max-width:768px) { .container { grid-template-columns: 1fr; } }
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Georgia',serif;background:#f4f4f4;color:#222;}
+header{background:#27ae60;color:white;padding:20px 0;text-align:center;}
+header h1{font-size:2.5em;letter-spacing:2px;}
+header p{font-size:0.95em;opacity:0.85;margin-top:6px;}
+nav{background:rgba(0,0,0,0.25);padding:10px 0;text-align:center;}
+nav a{color:white;text-decoration:none;margin:0 15px;font-size:0.9em;text-transform:uppercase;letter-spacing:1px;transition:opacity 0.2s;}
+nav a:hover{opacity:0.7;}
+.breaking{background:#e74c3c;color:white;padding:8px 20px;text-align:center;font-size:0.85em;font-weight:bold;}
+.container{max-width:1200px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:2fr 1fr;gap:30px;}
+.main-news article{background:white;margin-bottom:25px;border-radius:10px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.1);transition:transform 0.2s;}
+.main-news article:hover{transform:translateY(-3px);}
+.main-news article img{width:100%;height:240px;object-fit:cover;}
+.main-news article .content{padding:22px;}
+.main-news article h2{font-size:1.35em;margin-bottom:12px;color:#1a1a1a;line-height:1.4;}
+.main-news article h2 a{text-decoration:none;color:inherit;}
+.main-news article h2 a:hover{color:#27ae60;}
+.main-news article p{color:#666;line-height:1.7;font-size:0.95em;margin-bottom:12px;}
+.tag{color:white;padding:4px 12px;border-radius:20px;font-size:0.75em;text-transform:uppercase;display:inline-block;margin-bottom:12px;font-weight:bold;}
+.leia-mais{font-size:0.9em;font-weight:bold;text-decoration:none;}
+.sidebar .widget{background:white;border-radius:10px;padding:22px;margin-bottom:22px;box-shadow:0 3px 12px rgba(0,0,0,0.1);}
+.sidebar .widget h3{font-size:0.9em;text-transform:uppercase;letter-spacing:1px;color:#27ae60;border-bottom:3px solid #27ae60;padding-bottom:10px;margin-bottom:15px;}
+.sidebar .widget ul{list-style:none;}
+.sidebar .widget ul li{padding:9px 0;border-bottom:1px solid #eee;font-size:0.9em;}
+.sidebar .widget ul li:last-child{border-bottom:none;}
+.sidebar .widget ul li a{text-decoration:none;color:#333;line-height:1.4;display:block;}
+.sidebar .widget ul li a:hover{color:#27ae60;}
+.date-badge{color:#999;font-size:0.8em;margin-bottom:8px;}
+footer{background:#1a1a1a;color:#999;text-align:center;padding:30px;margin-top:40px;font-size:0.85em;}
+footer a{color:#ccc;text-decoration:none;}
+@media(max-width:768px){.container{grid-template-columns:1fr;}.main-news article img{height:200px;}header h1{font-size:1.8em;}}
 </style>
 </head>
 <body>
 <header>
   <h1>🏥 SaúdeBR</h1>
-  <p>As melhores notícias sobre Saúde e Bem-estar</p>
+  <p>Sua saúde em primeiro lugar</p>
 </header>
 <nav>
   <a href="/">Início</a>
   <a href="#">Últimas</a>
   <a href="#">Mais Lidas</a>
+  <a href="#">Vídeos</a>
   <a href="#">Contato</a>
 </nav>
-<div class="banner">
-  <a href="#"><img src="https://via.placeholder.com/728x90/333/fff?text=Publicidade" alt="Banner"></a>
-</div>
+<div class="breaking">🔴 AO VIVO: Acompanhe as últimas notícias em tempo real</div>
 <div class="container">
   <div class="main-news">
+    
     <article>
-      <div style="background:#1e8449;height:220px;display:flex;align-items:center;justify-content:center;color:white;font-size:3em">🏥</div>
+      <img src="https://images.unsplash.com/photo-1514190051997-0f6f39ca5cde?w=800&q=80" alt="Estudo brasileiro comprova: café reduz risco de Alzheimer em 38%, diz USP" loading="lazy" onerror="this.style.background='#27ae60';this.style.height='220px'">
       <div class="content">
-        <span class="tag">Destaque</span>
-        <h2><a href="noticia-1.html">Grande novidade no mundo de Saúde e Bem-estar surpreende especialistas</a></h2>
-        <p>Os últimos acontecimentos no setor de Saúde e Bem-estar estão movimentando todo o Brasil. Especialistas analisam o cenário atual e apontam as principais tendências para os próximos meses. Confira tudo que está acontecendo.</p>
+        <span class="tag" style="background:#27ae60">Pesquisa</span>
+        <h2><a href="artigo-1.html">Estudo brasileiro comprova: café reduz risco de Alzheimer em 38%, diz USP</a></h2>
+        <p>Pesquisadores da Faculdade de Medicina da USP publicaram estudo com mais de 20 mil participantes confirmando que o consumo regular de café está associado a redução significativa no risco de desenvolve...</p>
+        <a href="artigo-1.html" class="leia-mais" style="color:#27ae60">Leia mais →</a>
       </div>
     </article>
     <article>
-      <div style="background:#1e8449;height:220px;display:flex;align-items:center;justify-content:center;color:white;font-size:3em">🏥</div>
+      <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&q=80" alt="SUS passa a oferecer vacina contra dengue gratuitamente para crianças de 6 a 16 anos" loading="lazy" onerror="this.style.background='#27ae60';this.style.height='220px'">
       <div class="content">
-        <span class="tag">Brasil</span>
-        <h2><a href="noticia-2.html">Brasil se destaca em Saúde e Bem-estar com resultados históricos</a></h2>
-        <p>O Brasil continua a mostrar seu potencial no setor de Saúde e Bem-estar. Com novos investimentos e parcerias estratégicas, o país avança em direção a conquistas inéditas que prometem impactar positivamente a vida de milhões de brasileiros.</p>
+        <span class="tag" style="background:#27ae60">Vacinação</span>
+        <h2><a href="artigo-2.html">SUS passa a oferecer vacina contra dengue gratuitamente para crianças de 6 a 16 anos</a></h2>
+        <p>O Ministério da Saúde anunciou a incorporação da vacina Qdenga ao calendário nacional de vacinação. A imunização será gratuita nas UBSs de todo o país a partir de março de 2026....</p>
+        <a href="artigo-2.html" class="leia-mais" style="color:#27ae60">Leia mais →</a>
       </div>
     </article>
     <article>
-      <div style="background:#1e8449;height:220px;display:flex;align-items:center;justify-content:center;color:white;font-size:3em">🏥</div>
+      <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=800&q=80" alt="Como dormir melhor: 7 hábitos validados pela ciência que transformam seu sono" loading="lazy" onerror="this.style.background='#27ae60';this.style.height='220px'">
       <div class="content">
-        <span class="tag">Exclusivo</span>
-        <h2><a href="noticia-3.html">Entenda o impacto das mudanças em Saúde e Bem-estar no dia a dia</a></h2>
-        <p>As transformações no mercado de Saúde e Bem-estar chegam com força ao cotidiano do brasileiro. Nossa equipe ouviu especialistas e trouxe uma análise completa sobre o que mudou e o que ainda está por vir neste setor tão importante.</p>
+        <span class="tag" style="background:#27ae60">Bem-estar</span>
+        <h2><a href="artigo-3.html">Como dormir melhor: 7 hábitos validados pela ciência que transformam seu sono</a></h2>
+        <p>Pesquisas recentes reforçam que a qualidade do sono impacta diretamente na memória, sistema imunológico, saúde cardíaca e até no controle do peso. Confira as estratégias mais eficazes....</p>
+        <a href="artigo-3.html" class="leia-mais" style="color:#27ae60">Leia mais →</a>
+      </div>
+    </article>
+    <article>
+      <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80" alt="Novo medicamento brasileiro para diabetes tipo 2 entra em fase 3 de testes clínicos" loading="lazy" onerror="this.style.background='#27ae60';this.style.height='220px'">
+      <div class="content">
+        <span class="tag" style="background:#27ae60">Medicina</span>
+        <h2><a href="artigo-4.html">Novo medicamento brasileiro para diabetes tipo 2 entra em fase 3 de testes clínicos</a></h2>
+        <p>Pesquisadores da UNICAMP desenvolveram uma molécula inédita que combina ação hipoglicemiante com proteção cardiovascular. Os testes clínicos de fase 3 começam em abril com 5.000 pacientes....</p>
+        <a href="artigo-4.html" class="leia-mais" style="color:#27ae60">Leia mais →</a>
+      </div>
+    </article>
+    <article>
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&q=80" alt="Alerta: casos de gripe H3N2 crescem 80% no Sudeste — saiba como se proteger" loading="lazy" onerror="this.style.background='#27ae60';this.style.height='220px'">
+      <div class="content">
+        <span class="tag" style="background:#27ae60">Alerta</span>
+        <h2><a href="artigo-5.html">Alerta: casos de gripe H3N2 crescem 80% no Sudeste — saiba como se proteger</a></h2>
+        <p>O Ministério da Saúde emitiu alerta epidemiológico após aumento expressivo de casos de gripe A (H3N2) nos estados de São Paulo, Rio de Janeiro e Minas Gerais. A cepa é mais agressiva e afeta principal...</p>
+        <a href="artigo-5.html" class="leia-mais" style="color:#27ae60">Leia mais →</a>
       </div>
     </article>
   </div>
   <div class="sidebar">
-    <div class="sidebar-banner">
-      <a href="#"><img src="https://via.placeholder.com/300x250/444/fff?text=Anuncio" alt="Anúncio" style="width:100%;border-radius:4px"></a>
-    </div>
     <div class="widget">
-      <h3>Mais Lidas</h3>
+      <h3>📰 Mais Lidas</h3>
       <ul>
-        <li><a href="#">🏥 Notícia em destaque sobre Saúde e Bem-estar</a></li>
-        <li><a href="#">🏥 Últimas atualizações do setor</a></li>
-        <li><a href="#">🏥 Análise especial dos experts</a></li>
-        <li><a href="#">🏥 O futuro de Saúde e Bem-estar no Brasil</a></li>
-        <li><a href="#">🏥 Tendências para 2026</a></li>
+        <li><a href="artigo-1.html">🏥 Estudo brasileiro comprova: café reduz risco de Alzheimer em...</a></li>
+<li><a href="artigo-2.html">🏥 SUS passa a oferecer vacina contra dengue gratuitamente para...</a></li>
+<li><a href="artigo-3.html">🏥 Como dormir melhor: 7 hábitos validados pela ciência que tra...</a></li>
+<li><a href="artigo-4.html">🏥 Novo medicamento brasileiro para diabetes tipo 2 entra em fa...</a></li>
+<li><a href="artigo-5.html">🏥 Alerta: casos de gripe H3N2 crescem 80% no Sudeste — saiba c...</a></li>
+
       </ul>
     </div>
-    <div class="sidebar-banner">
-      <a href="#"><img src="https://via.placeholder.com/160x600/555/fff?text=Ad" alt="Anúncio" style="width:100%;border-radius:4px"></a>
+    <div class="widget">
+      <h3>📅 Publicado em</h3>
+      <p style="font-size:0.9em;color:#666;">Domingo, 8 de março de 2026 · Atualizado às 08:00</p>
+    </div>
+    <div class="widget">
+      <h3>📬 Newsletter</h3>
+      <p style="font-size:0.85em;color:#666;margin-bottom:12px;">Receba as melhores notícias direto no seu email</p>
+      <input type="email" placeholder="seu@email.com" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:5px;font-size:0.9em;margin-bottom:8px;">
+      <button style="width:100%;padding:8px;background:#27ae60;color:white;border:none;border-radius:5px;cursor:pointer;font-weight:bold;">Assinar grátis</button>
     </div>
   </div>
 </div>
 <footer>
-  <p>&copy; 2026 SaúdeBR. Todos os direitos reservados. | Política de Privacidade | Contato</p>
+  <p>&copy; 2026 SaúdeBR. Todos os direitos reservados. | <a href="#">Política de Privacidade</a> | <a href="#">Termos de Uso</a> | <a href="#">Contato</a></p>
 </footer>
 </body>
 </html>
